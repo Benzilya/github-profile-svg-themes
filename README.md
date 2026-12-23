@@ -1,16 +1,20 @@
 # Animated GitHub Profile SVG Themes
 
-Five reusable, lightweight animated SVG dashboards for GitHub profile READMEs. No JavaScript, no external renderer, no tracking. The border effect follows the card outline; the ring represents the repository size share, not a skill score. Previews below use illustrative demo data. The SVG respects `prefers-reduced-motion` in browsers that expose this preference.
+Six reusable, lightweight animated SVG dashboards for GitHub profile READMEs. No JavaScript, no external renderer, no tracking. The border effect follows the card outline; the ring represents the repository size share, not a skill score. Previews below use illustrative demo data. The SVG respects `prefers-reduced-motion` in browsers that expose this preference.
 
 ## Pick a theme
 
 | Theme | Preview / download |
 | --- | --- |
+| **Carbon Ice** | [Download SVG](https://raw.githubusercontent.com/Benzilya/github-profile-svg-themes/main/themes/carbon-ice.svg) · [source](themes/carbon-ice.svg) |
 | **Lava** | [Download SVG](https://raw.githubusercontent.com/Benzilya/github-profile-svg-themes/main/themes/lava.svg) · [source](themes/lava.svg) |
 | **Champagne** | [Download SVG](https://raw.githubusercontent.com/Benzilya/github-profile-svg-themes/main/themes/champagne.svg) · [source](themes/champagne.svg) |
 | **Petrol** | [Download SVG](https://raw.githubusercontent.com/Benzilya/github-profile-svg-themes/main/themes/petrol.svg) · [source](themes/petrol.svg) |
 | **Midnight** | [Download SVG](https://raw.githubusercontent.com/Benzilya/github-profile-svg-themes/main/themes/midnight.svg) · [source](themes/midnight.svg) |
 | **Amethyst** | [Download SVG](https://raw.githubusercontent.com/Benzilya/github-profile-svg-themes/main/themes/amethyst.svg) · [source](themes/amethyst.svg) |
+
+### Carbon Ice / matte graphite
+![Carbon Ice demo](themes/carbon-ice.svg)
 
 ### Lava / graphite
 ![Lava demo](themes/lava.svg)
@@ -48,6 +52,19 @@ For daily refresh, copy `examples/refresh-projects.yml` to `.github/workflows/re
 The visual animation is implemented with SVG CSS. Some viewers may show a static fallback; the project names, actual metrics and rings still remain readable.
 
 ## Animated vector alphabet
+
+### Carbon Ice
+
+![Cold vector name demo](examples/name-carbon-ice.svg)
+
+[Download all 37 individual Carbon Ice glyphs](letters/carbon-ice/). Separate letter durations, initial phases and pause windows create asynchronous light sweeps. The SVG animation is deterministic, not runtime random.
+
+```sh
+python3 scripts/name_carbon_ice.py "YOUR NAME" --out assets/name.svg --role "Software Engineer"
+python3 scripts/update_projects.py --owner YOUR_USERNAME --theme carbon-ice
+```
+
+### Lava
 
 ![Example heading — Your Name](examples/name-demo.svg)
 
