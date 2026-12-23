@@ -47,5 +47,18 @@ For daily refresh, copy `examples/refresh-projects.yml` to `.github/workflows/re
 
 The visual animation is implemented with SVG CSS. Some viewers may show a static fallback; the project names, actual metrics and rings still remain readable.
 
+## Animated vector alphabet
+
+![Example heading — Your Name](examples/name-demo.svg)
+
+[**Download individual letters (A–Z), digits (0–9) and dash**](letters/). Each character is an original geometric vector glyph, with a copper light pulse and a transparent background. Combine the letters in your own project, or use the included Python generator to create one responsive standalone SVG:
+
+```sh
+python3 scripts/name_svg.py "YOUR NAME" --out assets/name.svg --role "Software Engineer" --focus "WEB / API / MOBILE"
+python3 scripts/name_svg.py "YOUR NAME" --width 480 --out assets/name-mobile.svg
+```
+
+The generator supports Latin letters, digits, spaces and hyphens. Each letter has its own animation phase; the reduced-motion preference disables the moving highlight. SVGs work without JavaScript or third-party fonts.
+
 ## License
 MIT. You may reuse and modify this artwork and generator with the included license notice. [LICENSE](LICENSE)

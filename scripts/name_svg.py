@@ -1,0 +1,32 @@
+"""Compose animated copper vector letters into a standalone name/heading SVG."""
+import argparse, html, pathlib
+GLYPHS={
+'A':'M3 57 20 3 37 57 M10 39H30','B':'M4 57V3H24Q36 3 36 16Q36 29 24 29H4 M24 29Q39 29 39 43Q39 57 24 57H4','C':'M37 9Q29 3 20 3Q4 3 4 20V40Q4 57 20 57Q30 57 37 51','D':'M4 57V3H21Q37 3 37 20V40Q37 57 21 57H4','E':'M37 3H4V57H37 M4 29H31','F':'M37 3H4V57 M4 29H30','G':'M37 9Q29 3 20 3Q4 3 4 20V40Q4 57 20 57H37V32H22','H':'M4 3V57 M37 3V57 M4 29H37','I':'M6 3H34 M20 3V57 M6 57H34','J':'M7 3H36V42Q36 57 20 57Q4 57 4 44','K':'M4 3V57 M37 3 4 31 37 57','L':'M4 3V57H37','M':'M4 57V3L20 30 36 3V57','N':'M4 57V3L37 57V3','O':'M4 17Q4 3 20 3Q37 3 37 17V43Q37 57 20 57Q4 57 4 43Z','P':'M4 57V3H24Q37 3 37 18Q37 32 24 32H4','Q':'M4 17Q4 3 20 3Q37 3 37 17V43Q37 57 20 57Q4 57 4 43Z M25 43 40 60','R':'M4 57V3H24Q37 3 37 18Q37 32 24 32H4 M22 32 38 57','S':'M37 8Q29 3 20 3Q4 3 4 17Q4 29 20 29Q37 29 37 43Q37 57 20 57Q10 57 4 52','T':'M2 3H39 M20 3V57','U':'M4 3V42Q4 57 20 57Q37 57 37 42V3','V':'M3 3 20 57 37 3','W':'M3 3 10 57 20 30 30 57 38 3','X':'M4 3 37 57 M37 3 4 57','Y':'M3 3 20 30 37 3 M20 30V57','Z':'M4 3H37L4 57H37',
+'0':'M4 17Q4 3 20 3Q37 3 37 17V43Q37 57 20 57Q4 57 4 43Z M10 47 31 12','1':'M9 13 20 3V57 M7 57H34','2':'M4 12Q8 3 20 3Q37 3 37 17Q37 24 26 34L4 57H37','3':'M4 8Q11 3 22 3Q37 3 37 17Q37 29 22 29H14 M22 29Q37 29 37 43Q37 57 21 57Q10 57 4 52','4':'M30 57V3L4 39H38','5':'M37 3H4V29H22Q37 29 37 43Q37 57 20 57Q10 57 4 52','6':'M36 8Q29 3 20 3Q4 3 4 20V43Q4 57 20 57Q37 57 37 43Q37 29 20 29H4','7':'M4 3H37L13 57','8':'M20 29Q4 29 4 16Q4 3 20 3Q37 3 37 16Q37 29 20 29Q4 29 4 43Q4 57 20 57Q37 57 37 43Q37 29 20 29Z','9':'M4 52Q10 57 20 57Q37 57 37 40V17Q37 3 20 3Q4 3 4 17Q4 31 20 31H37','-':'M4 30H37'}
+def group(ch,x,y,scale,phase):
+    p=GLYPHS[ch]
+    return f'<g transform="translate({x:.2f} {y:.2f}) scale({scale:.4f})" style="--phase:{phase:.2f}s"><path class="edge" d="{p}"/><path class="letter" d="{p}"/><path class="hot" d="{p}" pathLength="100"/></g>'
+def defs():
+    return """<defs><linearGradient id="metal" x1="0" y1="0" x2="1" y2=".8"><stop stop-color="#f9e7d8"/><stop offset=".40" stop-color="#ffbe90"/><stop offset="1" stop-color="#b45b3a"/></linearGradient><filter id="glow" x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101011"/><stop offset=".65" stop-color="#1b1514"/><stop offset="1" stop-color="#291817"/></linearGradient><radialGradient id="ambient"><stop stop-color="#bc572e" stop-opacity=".22"/><stop offset="1" stop-color="#bc572e" stop-opacity="0"/></radialGradient></defs><style>text{font-family:system-ui,-apple-system,Segoe UI,sans-serif}.mono{font-family:ui-monospace,Consolas,monospace;letter-spacing:1.55px}.edge,.letter,.hot{fill:none;stroke-linecap:round;stroke-linejoin:bevel}.edge{stroke:#663225;stroke-width:9;opacity:.8}.letter{stroke:url(#metal);stroke-width:5.8}.hot{stroke:#fff2da;stroke-width:2.4;stroke-dasharray:13 100;filter:url(#glow);animation:shine 5.2s ease-in-out var(--phase) infinite;opacity:.75}@keyframes shine{0%,15%{stroke-dashoffset:113;opacity:0}32%,76%{opacity:1}90%,100%{stroke-dashoffset:0;opacity:0}}@media(prefers-reduced-motion:reduce){.hot{animation:none;opacity:0}}</style>"""
+def glyph_svg(ch):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="72" height="94" viewBox="0 0 72 94" role="img" aria-label="Letter {html.escape(ch)}">{defs()}{group(ch,15,16,1,0)}</svg>'
+def header(name,width=960,role="QA Engineer",focus="WEB  /  MOBILE  /  REST API"):
+    name=name.upper().strip()
+    if not name or len(name)>32 or any(ch not in GLYPHS and ch!=" " for ch in name): raise ValueError("Use 1–32 Latin letters A–Z, digits, spaces or hyphens")
+    width=int(width); margin=28 if width>=700 else 22
+    advance=sum(52 if ch!=" " else 26 for ch in name)-11
+    scale=min(1.22 if width>=700 else .8,(width-2*margin-4)/advance)
+    x=margin; top=52; letters=[]
+    for i,ch in enumerate(name):
+        if ch!=" ": letters.append(group(ch,x,top,scale,-(i*.41)%5.2-5.2))
+        x+=scale*(52 if ch!=" " else 26)
+    bottom=top+60*scale; height=round(bottom+70); title=html.escape(name.title()+" — "+role); role=html.escape(role); focus=html.escape(focus)
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc"><title id="title">{title}</title><desc id="desc">Animated geometric copper lettering on matte graphite. Each letter has an independent light sweep.</desc>{defs()}<rect x="1" y="1" width="{width-2}" height="{height-2}" rx="17" fill="url(#base)" stroke="#58342b"/><ellipse cx="{width*.75}" cy="{height*.48}" rx="{width*.4}" ry="{height*.63}" fill="url(#ambient)"/><circle cx="{margin+3}" cy="25" r="3" fill="#e99662"/><text class="mono" x="{margin+15}" y="29" font-size="12" font-weight="600" fill="#e9b18f">QUALITY ENGINEERING / PORTFOLIO</text><path d="M{margin} 40H{width-margin}M{margin} {height-13}H{width-margin}" stroke="#4b3029" stroke-width=".8"/>{''.join(letters)}<text x="{margin}" y="{bottom+28:.1f}" font-size="17" fill="#e4cfc5" font-weight="550">{role}</text><text class="mono" x="{margin}" y="{bottom+47:.1f}" font-size="12" fill="#c49785">{focus}</text></svg>'''
+def main():
+    ap=argparse.ArgumentParser(description=__doc__); ap.add_argument("name",nargs="?",default="YOUR NAME"); ap.add_argument("--width",type=int,choices=[480,960],default=960); ap.add_argument("--out",type=pathlib.Path,default=pathlib.Path("name.svg")); ap.add_argument("--alphabet",type=pathlib.Path); ap.add_argument("--role",default="Your role"); ap.add_argument("--focus",default="YOUR FOCUS / PORTFOLIO"); args=ap.parse_args()
+    if args.alphabet:
+        args.alphabet.mkdir(parents=True,exist_ok=True)
+        for c in GLYPHS:(args.alphabet/("dash" if c=="-" else c)).with_suffix(".svg").write_text(glyph_svg(c),encoding="utf-8")
+    else:
+        args.out.parent.mkdir(parents=True,exist_ok=True); args.out.write_text(header(args.name,args.width,args.role,args.focus),encoding="utf-8")
+if __name__=="__main__": main()
