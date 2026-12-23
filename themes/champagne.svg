@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="504" viewBox="0 0 960 504" role="img" aria-labelledby="title description">
+<title id="title">Animated project dashboard — sample data</title>
+<desc id="description">Example project dashboard using illustrative data. Rings show the share of the four repository sizes. Animated light pulses travel around the card borders.</desc>
+<defs>
+ <linearGradient id="panel" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#171817" /><stop offset=".54" stop-color="#2b2820" /><stop offset="1" stop-color="#171613" /></linearGradient>
+ <radialGradient id="ambient"><stop stop-color="#5f5032" stop-opacity=".36" /><stop offset="1" stop-color="#152123" stop-opacity="0" /></radialGradient>
+ <linearGradient id="card" x2="0" y2="1"><stop stop-color="#26251e" /><stop offset="1" stop-color="#191a18" /></linearGradient>
+ <linearGradient id="bronze" x2="1" y2="1"><stop stop-color="#776549" /><stop offset=".55" stop-color="#e9d1a3" /><stop offset="1" stop-color="#c5b07b" /></linearGradient>
+ <filter id="glow" x="-25%" y="-25%" width="150%" height="150%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
+</defs>
+<style>
+  text { font-family: system-ui,Segoe UI,sans-serif; }
+  .mono { font-family: ui-monospace,Consolas,monospace; letter-spacing: 1.3px; }
+  .pulse { fill:none; stroke:#fff2c9; stroke-width:2; stroke-linecap:round; stroke-dasharray:78 922; animation: circuit var(--period) linear var(--delay) infinite, luminosity var(--flicker) ease-in-out var(--delay) infinite; filter:url(#glow); }
+  @keyframes circuit { from {stroke-dashoffset:0} to {stroke-dashoffset:-1000} }
+  @keyframes luminosity { 0%,100% {opacity:.15} 35% {opacity:.85} 65% {opacity:.42} }
+  .ring { fill:none; stroke:url(#bronze); stroke-width:6; stroke-linecap:round; transform-origin:center; transform-box:fill-box; transform:rotate(-90deg); animation: fill 1.35s cubic-bezier(.15,.7,.25,1) both; }
+  @keyframes fill { from {stroke-dasharray:0 100} to {stroke-dasharray:var(--share) 100} }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation:none; opacity:0 } .ring { animation:none; stroke-dasharray:var(--share) 100 } }
+</style>
+<rect x="1" y="1" width="958" height="502" rx="22" fill="url(#panel)" stroke="#4d4737" />
+<ellipse cx="760" cy="72" rx="420" ry="210" fill="url(#ambient)" />
+<text x="29" y="37" fill="#d8c09a" font-size="12" font-weight="650" class="mono">SELECTED WORK  /  PROJECT INDEX</text>
+<text x="931" y="37" text-anchor="end" fill="#cfc5b2" font-size="12" class="mono">04 PUBLIC REPOSITORIES</text>
+<line x1="29" y1="54" x2="931" y2="54" stroke="#77684b" stroke-width="1" />
+
+<g>
+<rect x="29" y="73" width="443" height="176" rx="14" fill="url(#card)" stroke="#605641" />
+<rect x="29" y="73" width="443" height="176" rx="14" pathLength="1000" class="pulse" style="--period:8.25s;--delay:-9.24s;--flicker:4.51s" />
+<circle cx="45" cy="90" r="3" fill="#c5b07b" />
+<text x="56" y="94" font-size="11" fill="#c8b99a" class="mono">api-lab</text>
+<line x1="45" x2="456" y1="106" y2="106" stroke="#4e4738" />
+<text x="48" y="138" font-size="25" font-weight="650" fill="#eee8dd">API Lab</text>
+<text x="48" y="164" font-size="15" fill="#e0d9ca">REST API test collection</text>
+<text x="48" y="190" font-size="12" fill="#b8a98c" class="mono">Python / HTTP</text>
+<text x="48" y="224" font-size="13" fill="#d8c09a" font-weight="600">128 commits  ·  16.8 MiB</text>
+<circle cx="408" cy="160" r="33" fill="none" stroke="#4c473b" stroke-width="6" />
+<circle cx="408" cy="160" r="33" pathLength="100" class="ring" stroke-dasharray="45.85 100" style="--share:45.85" />
+<text x="408" y="164" text-anchor="middle" fill="#eee8dd" font-size="14" font-weight="700">46%</text>
+<text x="408" y="210" text-anchor="middle" fill="#bfb5a1" font-size="9" class="mono">SIZE SHARE</text>
+</g>
+<g>
+<rect x="488" y="73" width="443" height="176" rx="14" fill="url(#card)" stroke="#605641" />
+<rect x="488" y="73" width="443" height="176" rx="14" pathLength="1000" class="pulse" style="--period:10.56s;--delay:-8.26s;--flicker:4.75s" />
+<circle cx="504" cy="90" r="3" fill="#c5b07b" />
+<text x="515" y="94" font-size="11" fill="#c8b99a" class="mono">web-checks</text>
+<line x1="504" x2="915" y1="106" y2="106" stroke="#4e4738" />
+<text x="507" y="138" font-size="25" font-weight="650" fill="#eee8dd">Web Checks</text>
+<text x="507" y="164" font-size="15" fill="#e0d9ca">Browser testing samples</text>
+<text x="507" y="190" font-size="12" fill="#b8a98c" class="mono">Playwright / TypeScript</text>
+<text x="507" y="224" font-size="13" fill="#d8c09a" font-weight="600">85 commits  ·  7.4 MiB</text>
+<circle cx="867" cy="160" r="33" fill="none" stroke="#4c473b" stroke-width="6" />
+<circle cx="867" cy="160" r="33" pathLength="100" class="ring" stroke-dasharray="20.10 100" style="--share:20.10" />
+<text x="867" y="164" text-anchor="middle" fill="#eee8dd" font-size="14" font-weight="700">20%</text>
+<text x="867" y="210" text-anchor="middle" fill="#bfb5a1" font-size="9" class="mono">SIZE SHARE</text>
+</g>
+<g>
+<rect x="29" y="264" width="443" height="176" rx="14" fill="url(#card)" stroke="#605641" />
+<rect x="29" y="264" width="443" height="176" rx="14" pathLength="1000" class="pulse" style="--period:8.06s;--delay:-6.84s;--flicker:2.40s" />
+<circle cx="45" cy="281" r="3" fill="#c5b07b" />
+<text x="56" y="285" font-size="11" fill="#c8b99a" class="mono">mobile-demo</text>
+<line x1="45" x2="456" y1="297" y2="297" stroke="#4e4738" />
+<text x="48" y="329" font-size="25" font-weight="650" fill="#eee8dd">Mobile Demo</text>
+<text x="48" y="355" font-size="15" fill="#e0d9ca">Mobile UI experiment</text>
+<text x="48" y="381" font-size="12" fill="#b8a98c" class="mono">Kotlin / Android</text>
+<text x="48" y="415" font-size="13" fill="#d8c09a" font-weight="600">42 commits  ·  6.7 MiB</text>
+<circle cx="408" cy="351" r="33" fill="none" stroke="#4c473b" stroke-width="6" />
+<circle cx="408" cy="351" r="33" pathLength="100" class="ring" stroke-dasharray="18.20 100" style="--share:18.20" />
+<text x="408" y="355" text-anchor="middle" fill="#eee8dd" font-size="14" font-weight="700">18%</text>
+<text x="408" y="401" text-anchor="middle" fill="#bfb5a1" font-size="9" class="mono">SIZE SHARE</text>
+</g>
+<g>
+<rect x="488" y="264" width="443" height="176" rx="14" fill="url(#card)" stroke="#605641" />
+<rect x="488" y="264" width="443" height="176" rx="14" pathLength="1000" class="pulse" style="--period:7.55s;--delay:-8.03s;--flicker:4.72s" />
+<circle cx="504" cy="281" r="3" fill="#c5b07b" />
+<text x="515" y="285" font-size="11" fill="#c8b99a" class="mono">toolbox</text>
+<line x1="504" x2="915" y1="297" y2="297" stroke="#4e4738" />
+<text x="507" y="329" font-size="25" font-weight="650" fill="#eee8dd">Toolbox</text>
+<text x="507" y="355" font-size="15" fill="#e0d9ca">Reusable QA utilities</text>
+<text x="507" y="381" font-size="12" fill="#b8a98c" class="mono">JavaScript / CSS</text>
+<text x="507" y="415" font-size="13" fill="#d8c09a" font-weight="600">25 commits  ·  5.8 MiB</text>
+<circle cx="867" cy="351" r="33" fill="none" stroke="#4c473b" stroke-width="6" />
+<circle cx="867" cy="351" r="33" pathLength="100" class="ring" stroke-dasharray="15.85 100" style="--share:15.85" />
+<text x="867" y="355" text-anchor="middle" fill="#eee8dd" font-size="14" font-weight="700">16%</text>
+<text x="867" y="401" text-anchor="middle" fill="#bfb5a1" font-size="9" class="mono">SIZE SHARE</text>
+</g>
+<text x="29" y="474" fill="#a99f89" font-size="11">Ranked by GitHub repository size · ring = share of these four repositories</text><text x="931" y="474" text-anchor="end" fill="#d8c09a" font-size="11" class="mono">DEMO DATA</text></svg>
